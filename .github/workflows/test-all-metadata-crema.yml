@@ -44,7 +44,7 @@ jobs:
     # The weekly run is only meaningful on the canonical repository; forks may still dispatch it by
     # hand. On a schedule event the `inputs` context is empty, so every input needs its default
     # restated below or the cron run would resolve to an empty matrix.
-    if: github.event_name != 'schedule' || github.repository == 'oracle/graalvm-reachability-metadata'
+    if: github.event_name != 'schedule' || github.repository == 'onair1127/graalvm-reachability-metadata'
     runs-on: "ubuntu-22.04"
     timeout-minutes: 5
     outputs:
@@ -88,7 +88,7 @@ jobs:
   # Crema-default jvm.cfg, so a shard selects its VM by choosing between them.
   build-jdk:
     name: "🏗️ Build the Crema JDK"
-    if: github.event_name != 'schedule' || github.repository == 'oracle/graalvm-reachability-metadata'
+    if: github.event_name != 'schedule' || github.repository == 'onair1127/graalvm-reachability-metadata'
     runs-on: "ubuntu-22.04"
     timeout-minutes: 60
     outputs:

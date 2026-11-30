@@ -19,7 +19,7 @@ jobs:
   get-opted-in-libraries:
     name: "📋 Get opted-in libraries with newer versions"
     # Opens PRs, with labels and assignees. Works only on the main repo.
-    if: github.repository == 'oracle/graalvm-reachability-metadata'
+    if: github.repository == 'onair1127/graalvm-reachability-metadata'
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     permissions:

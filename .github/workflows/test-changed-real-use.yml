@@ -54,7 +54,7 @@ jobs:
 
   test-changed-real-use:
     name: "🧪 ${{ matrix.coordinates }} [${{ matrix.nativeImageMode }}] (GraalVM for JDK ${{ matrix.version }} @ ${{ matrix.os }})"
-    if: needs.get-changed-real-use.outputs.relevant-files-changed == 'true' && needs.get-changed-real-use.result == 'success' && needs.get-changed-real-use.outputs.none-found != 'true' && github.repository == 'oracle/graalvm-reachability-metadata'
+    if: needs.get-changed-real-use.outputs.relevant-files-changed == 'true' && needs.get-changed-real-use.result == 'success' && needs.get-changed-real-use.outputs.none-found != 'true' && github.repository == 'onair1127/graalvm-reachability-metadata'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     needs: get-changed-real-use

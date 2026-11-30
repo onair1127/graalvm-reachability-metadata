@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   get-all-metadata:
-    if: github.repository == 'oracle/graalvm-reachability-metadata'
+    if: github.repository == 'onair1127/graalvm-reachability-metadata'
     name: "📋 Get list of all supported libraries"
     runs-on: "ubuntu-22.04"
     timeout-minutes: 5
@@ -40,7 +40,7 @@ jobs:
 
   test-all-metadata:
     name: "🧪 ${{ matrix.coordinates }} [${{ matrix.nativeImageMode }}] (GraalVM for JDK ${{ matrix.version }} @ ${{ matrix.os }})"
-    if: github.repository == 'oracle/graalvm-reachability-metadata'
+    if: github.repository == 'onair1127/graalvm-reachability-metadata'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 480
     needs: get-all-metadata
@@ -244,7 +244,7 @@ jobs:
     needs:
       - get-all-metadata
       - test-all-metadata
-    if: always() && github.repository == 'oracle/graalvm-reachability-metadata' && needs.get-all-metadata.result == 'success'
+    if: always() && github.repository == 'onair1127/graalvm-reachability-metadata' && needs.get-all-metadata.result == 'success'
     outputs:
       has-failures: ${{ steps.aggregate.outputs.has-failures }}
     steps:
@@ -318,7 +318,7 @@ jobs:
     needs:
       - test-all-metadata
       - process-results
-    if: always() && github.repository == 'oracle/graalvm-reachability-metadata'
+    if: always() && github.repository == 'onair1127/graalvm-reachability-metadata'
     steps:
       - name: "All tests passed"
         if: needs.test-all-metadata.result == 'success' && needs.process-results.result == 'success' && needs.process-results.outputs.has-failures != 'true'
